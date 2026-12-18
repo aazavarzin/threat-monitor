@@ -1,0 +1,964 @@
+{
+  "tool": "Automated Threat Monitoring & Response",
+  "generated_at": "2026-12-17T18:07:13+00:00",
+  "mode": "demo",
+  "log_file": "D:\\ВШЭ_магистратура\\Python\\PycharmProjects\\threat-monitor\\data\\eve.json",
+  "sources": [
+    {
+      "name": "suricata",
+      "status": "ok",
+      "detail": "логи прочитаны полностью",
+      "records": 672
+    },
+    {
+      "name": "virustotal",
+      "status": "demo",
+      "detail": "demo-режим: ответы из локального кэша",
+      "records": 4
+    },
+    {
+      "name": "vulners",
+      "status": "demo",
+      "detail": "demo-режим: ответы из локального кэша",
+      "records": 16
+    }
+  ],
+  "summary": {
+    "threats_total": 10,
+    "by_level": {
+      "low": 0,
+      "medium": 2,
+      "high": 2,
+      "critical": 6
+    },
+    "by_type": {
+      "vulnerability": 5,
+      "ip_threat": 5
+    },
+    "events_analyzed": 672,
+    "blocked_ips": [
+      "185.220.101.45",
+      "91.219.236.18"
+    ],
+    "notifications_sent": 8
+  },
+  "risk_model": {
+    "formula_ip": "0.40*VT + 0.25*Activity + 0.20*Severity + 0.15*DNS + bonuses",
+    "formula_vuln": "0.60*CVSS*10 + 0.15*Breadth + 0.25*Exposure + bonuses",
+    "weights_ip": {
+      "vt": 0.4,
+      "activity": 0.25,
+      "severity": 0.2,
+      "dns": 0.15
+    },
+    "weights_vuln": {
+      "cvss": 0.6,
+      "breadth": 0.15,
+      "exposure": 0.25
+    },
+    "saturation": {
+      "vt_detections": 10,
+      "events": 150,
+      "dns_events": 60,
+      "vuln_events": 50,
+      "critical_cves": 3
+    },
+    "bonus": {
+      "dns_flood": 10,
+      "critical_asset": 10,
+      "malicious_contact": 15
+    },
+    "risk_levels": {
+      "critical": 85,
+      "high": 65,
+      "medium": 40
+    },
+    "cvss_threshold": 7.0
+  },
+  "threats": [
+    {
+      "id": "VULN-APACHE",
+      "type": "vulnerability",
+      "entity": "Apache 2.4.49",
+      "assets": [
+        "10.0.0.5"
+      ],
+      "risk_score": 100.0,
+      "risk_level": "critical",
+      "risk_level_ru": "критический",
+      "sources": [
+        "suricata",
+        "vulners",
+        "virustotal"
+      ],
+      "flags": [
+        "cve_above_threshold",
+        "malicious_contact"
+      ],
+      "description": "4 CVE с CVSS >= 7.0, максимальный CVSS 9.8; активы: 10.0.0.5; событий с этим ПО: 160",
+      "metrics": {
+        "events": 160,
+        "alerts": null,
+        "dns_events": null,
+        "unique_dns_queries": null,
+        "vt_malicious": null,
+        "vt_suspicious": null,
+        "max_severity": null,
+        "max_cvss": 9.8,
+        "cve_count": 4
+      },
+      "factors": {
+        "cvss_factor": 98.0,
+        "breadth_factor": 100.0,
+        "exposure_factor": 100.0,
+        "base_score": 98.8,
+        "bonuses": {
+          "malicious_contact": 15.0
+        },
+        "weights": {
+          "cvss": 0.6,
+          "breadth": 0.15,
+          "exposure": 0.25
+        }
+      },
+      "evidence": {
+        "cves": [
+          {
+            "id": "CVE-2021-41773",
+            "title": "Apache HTTP Server 2.4.49 Path Traversal",
+            "cvss": 9.8,
+            "published": "2021-10-05",
+            "url": "https://vulners.com/cve/CVE-2021-41773"
+          },
+          {
+            "id": "CVE-2021-42013",
+            "title": "Apache HTTP Server 2.4.50 Path Traversal / RCE",
+            "cvss": 9.8,
+            "published": "2021-10-07",
+            "url": "https://vulners.com/cve/CVE-2021-42013"
+          },
+          {
+            "id": "CVE-2021-40438",
+            "title": "Apache mod_proxy SSRF",
+            "cvss": 9.0,
+            "published": "2021-09-16",
+            "url": "https://vulners.com/cve/CVE-2021-40438"
+          },
+          {
+            "id": "CVE-2021-33193",
+            "title": "Apache HTTP/2 crafted method validation bypass",
+            "cvss": 7.5,
+            "published": "2021-08-16",
+            "url": "https://vulners.com/cve/CVE-2021-33193"
+          }
+        ],
+        "signatures": [
+          "ET EXPLOIT Apache HTTP Server 2.4.49 Path Traversal (CVE-2021-41773)",
+          "ET WEB_SERVER Apache 2.4.49 Traversal Attempt"
+        ],
+        "versions": [
+          "2.4.49"
+        ]
+      },
+      "correlation": {
+        "malicious_ips": [
+          "185.220.101.45"
+        ],
+        "linked_assets": [
+          "10.0.0.5"
+        ]
+      },
+      "response": {
+        "threat_id": "VULN-APACHE",
+        "entity": "Apache 2.4.49",
+        "action": "urgent_patch",
+        "action_title": "срочное обновление ПО + уведомление",
+        "blocked": false,
+        "channels": [
+          "console"
+        ],
+        "risk_level": "critical"
+      }
+    },
+    {
+      "id": "VULN-LOG4J",
+      "type": "vulnerability",
+      "entity": "Log4j (версия не определена)",
+      "assets": [
+        "10.0.0.7"
+      ],
+      "risk_score": 100.0,
+      "risk_level": "critical",
+      "risk_level_ru": "критический",
+      "sources": [
+        "suricata",
+        "vulners",
+        "virustotal"
+      ],
+      "flags": [
+        "cve_above_threshold",
+        "malicious_contact"
+      ],
+      "description": "2 CVE с CVSS >= 7.0, максимальный CVSS 10.0; активы: 10.0.0.7; событий с этим ПО: 75",
+      "metrics": {
+        "events": 75,
+        "alerts": null,
+        "dns_events": null,
+        "unique_dns_queries": null,
+        "vt_malicious": null,
+        "vt_suspicious": null,
+        "max_severity": null,
+        "max_cvss": 10.0,
+        "cve_count": 2
+      },
+      "factors": {
+        "cvss_factor": 100.0,
+        "breadth_factor": 66.7,
+        "exposure_factor": 100.0,
+        "base_score": 95.0,
+        "bonuses": {
+          "malicious_contact": 15.0
+        },
+        "weights": {
+          "cvss": 0.6,
+          "breadth": 0.15,
+          "exposure": 0.25
+        }
+      },
+      "evidence": {
+        "cves": [
+          {
+            "id": "CVE-2021-44228",
+            "title": "Log4Shell: Apache Log4j2 JNDI RCE",
+            "cvss": 10.0,
+            "published": "2021-12-10",
+            "url": "https://vulners.com/cve/CVE-2021-44228"
+          },
+          {
+            "id": "CVE-2021-45046",
+            "title": "Apache Log4j2 Thread Context Lookup RCE",
+            "cvss": 9.0,
+            "published": "2021-12-14",
+            "url": "https://vulners.com/cve/CVE-2021-45046"
+          }
+        ],
+        "signatures": [
+          "ET EXPLOIT Apache Log4j RCE Attempt (CVE-2021-44228)"
+        ],
+        "versions": []
+      },
+      "correlation": {
+        "malicious_ips": [
+          "45.155.205.233"
+        ],
+        "linked_assets": [
+          "10.0.0.7"
+        ]
+      },
+      "response": {
+        "threat_id": "VULN-LOG4J",
+        "entity": "Log4j (версия не определена)",
+        "action": "urgent_patch",
+        "action_title": "срочное обновление ПО + уведомление",
+        "blocked": false,
+        "channels": [
+          "console"
+        ],
+        "risk_level": "critical"
+      }
+    },
+    {
+      "id": "IP-185.220.101.45",
+      "type": "ip_threat",
+      "entity": "185.220.101.45",
+      "assets": [
+        "10.0.0.5"
+      ],
+      "risk_score": 95.0,
+      "risk_level": "critical",
+      "risk_level_ru": "критический",
+      "sources": [
+        "suricata",
+        "virustotal"
+      ],
+      "flags": [
+        "virustotal_malicious",
+        "suricata_alerts"
+      ],
+      "description": "160 событий, 160 срабатываний Suricata, DNS-запросов: 0, VirusTotal malicious: 14",
+      "metrics": {
+        "events": 160,
+        "alerts": 160,
+        "dns_events": 0,
+        "unique_dns_queries": 0,
+        "vt_malicious": 14,
+        "vt_suspicious": 3,
+        "max_severity": 1,
+        "max_cvss": null,
+        "cve_count": null
+      },
+      "factors": {
+        "vt_factor": 100.0,
+        "activity_factor": 100.0,
+        "severity_factor": 100.0,
+        "dns_factor": 0.0,
+        "base_score": 85.0,
+        "bonuses": {
+          "critical_asset": 10.0
+        },
+        "weights": {
+          "vt": 0.4,
+          "activity": 0.25,
+          "severity": 0.2,
+          "dns": 0.15
+        }
+      },
+      "evidence": {
+        "top_signatures": [
+          {
+            "signature": "ET EXPLOIT Apache HTTP Server 2.4.49 Path Traversal (CVE-2021-41773)",
+            "count": 120
+          },
+          {
+            "signature": "ET WEB_SERVER Apache 2.4.49 Traversal Attempt",
+            "count": 40
+          }
+        ],
+        "dns_queries_sample": [],
+        "first_seen": "2026-12-17T15:02:10.000000+0000",
+        "last_seen": "2026-12-17T15:08:07.000000+0000",
+        "virustotal": {
+          "ip": "185.220.101.45",
+          "malicious": 14,
+          "suspicious": 3,
+          "harmless": 58,
+          "undetected": 15,
+          "reputation": -50,
+          "country": "RU",
+          "as_owner": "Tor Exit Node",
+          "origin": "cache"
+        }
+      },
+      "correlation": {
+        "linked_assets": [
+          "10.0.0.5"
+        ],
+        "critical_assets": [
+          "10.0.0.5"
+        ]
+      },
+      "response": {
+        "threat_id": "IP-185.220.101.45",
+        "entity": "185.220.101.45",
+        "action": "block_ip",
+        "action_title": "имитация блокировки IP + уведомление",
+        "blocked": true,
+        "channels": [
+          "console"
+        ],
+        "risk_level": "critical"
+      }
+    },
+    {
+      "id": "IP-91.219.236.18",
+      "type": "ip_threat",
+      "entity": "91.219.236.18",
+      "assets": [
+        "10.0.0.12"
+      ],
+      "risk_score": 90.0,
+      "risk_level": "critical",
+      "risk_level_ru": "критический",
+      "sources": [
+        "suricata",
+        "virustotal"
+      ],
+      "flags": [
+        "virustotal_malicious",
+        "suricata_alerts"
+      ],
+      "description": "120 событий, 5 срабатываний Suricata, DNS-запросов: 0, VirusTotal malicious: 17",
+      "metrics": {
+        "events": 120,
+        "alerts": 5,
+        "dns_events": 0,
+        "unique_dns_queries": 0,
+        "vt_malicious": 17,
+        "vt_suspicious": 4,
+        "max_severity": 1,
+        "max_cvss": null,
+        "cve_count": null
+      },
+      "factors": {
+        "vt_factor": 100.0,
+        "activity_factor": 80.0,
+        "severity_factor": 100.0,
+        "dns_factor": 0.0,
+        "base_score": 80.0,
+        "bonuses": {
+          "critical_asset": 10.0
+        },
+        "weights": {
+          "vt": 0.4,
+          "activity": 0.25,
+          "severity": 0.2,
+          "dns": 0.15
+        }
+      },
+      "evidence": {
+        "top_signatures": [
+          {
+            "signature": "ET MALWARE Cobalt Strike Beacon Activity",
+            "count": 5
+          }
+        ],
+        "dns_queries_sample": [],
+        "first_seen": "2026-12-17T15:16:10.000000+0000",
+        "last_seen": "2026-12-17T15:26:59.000000+0000",
+        "virustotal": {
+          "ip": "91.219.236.18",
+          "malicious": 17,
+          "suspicious": 4,
+          "harmless": 52,
+          "undetected": 17,
+          "reputation": -80,
+          "country": "RU",
+          "as_owner": "Bulletproof Hosting",
+          "origin": "cache"
+        }
+      },
+      "correlation": {
+        "linked_assets": [
+          "10.0.0.12"
+        ],
+        "critical_assets": [
+          "10.0.0.12"
+        ]
+      },
+      "response": {
+        "threat_id": "IP-91.219.236.18",
+        "entity": "91.219.236.18",
+        "action": "block_ip",
+        "action_title": "имитация блокировки IP + уведомление",
+        "blocked": true,
+        "channels": [
+          "console"
+        ],
+        "risk_level": "critical"
+      }
+    },
+    {
+      "id": "VULN-OPENSSH",
+      "type": "vulnerability",
+      "entity": "OpenSSH (версия не определена)",
+      "assets": [
+        "10.0.0.9"
+      ],
+      "risk_score": 88.6,
+      "risk_level": "critical",
+      "risk_level_ru": "критический",
+      "sources": [
+        "suricata",
+        "vulners",
+        "virustotal"
+      ],
+      "flags": [
+        "cve_above_threshold",
+        "malicious_contact"
+      ],
+      "description": "1 CVE с CVSS >= 7.0, максимальный CVSS 8.1; активы: 10.0.0.9; событий с этим ПО: 90",
+      "metrics": {
+        "events": 90,
+        "alerts": null,
+        "dns_events": null,
+        "unique_dns_queries": null,
+        "vt_malicious": null,
+        "vt_suspicious": null,
+        "max_severity": null,
+        "max_cvss": 8.1,
+        "cve_count": 1
+      },
+      "factors": {
+        "cvss_factor": 81.0,
+        "breadth_factor": 0.0,
+        "exposure_factor": 100.0,
+        "base_score": 73.6,
+        "bonuses": {
+          "malicious_contact": 15.0
+        },
+        "weights": {
+          "cvss": 0.6,
+          "breadth": 0.15,
+          "exposure": 0.25
+        }
+      },
+      "evidence": {
+        "cves": [
+          {
+            "id": "CVE-2024-6387",
+            "title": "OpenSSH regreSSHion signal handler RCE",
+            "cvss": 8.1,
+            "published": "2024-07-01",
+            "url": "https://vulners.com/cve/CVE-2024-6387"
+          }
+        ],
+        "signatures": [
+          "ET SCAN Potential SSH Brute Force Attack"
+        ],
+        "versions": []
+      },
+      "correlation": {
+        "malicious_ips": [
+          "103.94.157.12"
+        ],
+        "linked_assets": [
+          "10.0.0.9"
+        ]
+      },
+      "response": {
+        "threat_id": "VULN-OPENSSH",
+        "entity": "OpenSSH (версия не определена)",
+        "action": "urgent_patch",
+        "action_title": "срочное обновление ПО + уведомление",
+        "blocked": false,
+        "channels": [
+          "console"
+        ],
+        "risk_level": "critical"
+      }
+    },
+    {
+      "id": "VULN-CURL",
+      "type": "vulnerability",
+      "entity": "curl 7.79.1",
+      "assets": [
+        "10.0.0.12"
+      ],
+      "risk_score": 86.3,
+      "risk_level": "critical",
+      "risk_level_ru": "критический",
+      "sources": [
+        "suricata",
+        "vulners",
+        "virustotal"
+      ],
+      "flags": [
+        "cve_above_threshold",
+        "malicious_contact"
+      ],
+      "description": "2 CVE с CVSS >= 7.0, максимальный CVSS 9.8; активы: 10.0.0.12; событий с этим ПО: 15",
+      "metrics": {
+        "events": 15,
+        "alerts": null,
+        "dns_events": null,
+        "unique_dns_queries": null,
+        "vt_malicious": null,
+        "vt_suspicious": null,
+        "max_severity": null,
+        "max_cvss": 9.8,
+        "cve_count": 2
+      },
+      "factors": {
+        "cvss_factor": 98.0,
+        "breadth_factor": 33.3,
+        "exposure_factor": 30.0,
+        "base_score": 71.3,
+        "bonuses": {
+          "malicious_contact": 15.0
+        },
+        "weights": {
+          "cvss": 0.6,
+          "breadth": 0.15,
+          "exposure": 0.25
+        }
+      },
+      "evidence": {
+        "cves": [
+          {
+            "id": "CVE-2023-38545",
+            "title": "curl SOCKS5 heap buffer overflow",
+            "cvss": 9.8,
+            "published": "2023-10-11",
+            "url": "https://vulners.com/cve/CVE-2023-38545"
+          },
+          {
+            "id": "CVE-2023-38039",
+            "title": "curl HTTP headers resource exhaustion",
+            "cvss": 7.5,
+            "published": "2023-09-13",
+            "url": "https://vulners.com/cve/CVE-2023-38039"
+          }
+        ],
+        "signatures": [
+          "curl/7.79.1"
+        ],
+        "versions": [
+          "7.79.1"
+        ]
+      },
+      "correlation": {
+        "malicious_ips": [
+          "91.219.236.18"
+        ],
+        "linked_assets": [
+          "10.0.0.12"
+        ]
+      },
+      "response": {
+        "threat_id": "VULN-CURL",
+        "entity": "curl 7.79.1",
+        "action": "urgent_patch",
+        "action_title": "срочное обновление ПО + уведомление",
+        "blocked": false,
+        "channels": [
+          "console"
+        ],
+        "risk_level": "critical"
+      }
+    },
+    {
+      "id": "IP-45.155.205.233",
+      "type": "ip_threat",
+      "entity": "45.155.205.233",
+      "assets": [
+        "10.0.0.7"
+      ],
+      "risk_score": 82.5,
+      "risk_level": "high",
+      "risk_level_ru": "высокий",
+      "sources": [
+        "suricata",
+        "virustotal"
+      ],
+      "flags": [
+        "virustotal_malicious",
+        "suricata_alerts"
+      ],
+      "description": "75 событий, 75 срабатываний Suricata, DNS-запросов: 0, VirusTotal malicious: 11",
+      "metrics": {
+        "events": 75,
+        "alerts": 75,
+        "dns_events": 0,
+        "unique_dns_queries": 0,
+        "vt_malicious": 11,
+        "vt_suspicious": 2,
+        "max_severity": 1,
+        "max_cvss": null,
+        "cve_count": null
+      },
+      "factors": {
+        "vt_factor": 100.0,
+        "activity_factor": 50.0,
+        "severity_factor": 100.0,
+        "dns_factor": 0.0,
+        "base_score": 72.5,
+        "bonuses": {
+          "critical_asset": 10.0
+        },
+        "weights": {
+          "vt": 0.4,
+          "activity": 0.25,
+          "severity": 0.2,
+          "dns": 0.15
+        }
+      },
+      "evidence": {
+        "top_signatures": [
+          {
+            "signature": "ET EXPLOIT Apache Log4j RCE Attempt (CVE-2021-44228)",
+            "count": 75
+          }
+        ],
+        "dns_queries_sample": [],
+        "first_seen": "2026-12-17T15:08:10.000000+0000",
+        "last_seen": "2026-12-17T15:13:06.000000+0000",
+        "virustotal": {
+          "ip": "45.155.205.233",
+          "malicious": 11,
+          "suspicious": 2,
+          "harmless": 62,
+          "undetected": 15,
+          "reputation": -30,
+          "country": "NL",
+          "as_owner": "Scanner Hosting",
+          "origin": "cache"
+        }
+      },
+      "correlation": {
+        "linked_assets": [
+          "10.0.0.7"
+        ],
+        "critical_assets": [
+          "10.0.0.7"
+        ]
+      },
+      "response": {
+        "threat_id": "IP-45.155.205.233",
+        "entity": "45.155.205.233",
+        "action": "notify",
+        "action_title": "уведомление",
+        "blocked": false,
+        "channels": [
+          "console"
+        ],
+        "risk_level": "high"
+      }
+    },
+    {
+      "id": "IP-10.0.0.12",
+      "type": "ip_threat",
+      "entity": "10.0.0.12",
+      "assets": [
+        "8.8.8.8",
+        "91.219.236.18"
+      ],
+      "risk_score": 70.0,
+      "risk_level": "high",
+      "risk_level_ru": "высокий",
+      "sources": [
+        "suricata"
+      ],
+      "flags": [
+        "dns_flood",
+        "suricata_alerts"
+      ],
+      "description": "330 событий, 5 срабатываний Suricata, DNS-запросов: 210, VirusTotal malicious: не проверялся",
+      "metrics": {
+        "events": 330,
+        "alerts": 5,
+        "dns_events": 210,
+        "unique_dns_queries": 186,
+        "vt_malicious": null,
+        "vt_suspicious": null,
+        "max_severity": 1,
+        "max_cvss": null,
+        "cve_count": null
+      },
+      "factors": {
+        "vt_factor": 0.0,
+        "activity_factor": 100.0,
+        "severity_factor": 100.0,
+        "dns_factor": 100.0,
+        "base_score": 60.0,
+        "bonuses": {
+          "dns_flood": 10.0
+        },
+        "weights": {
+          "vt": 0.4,
+          "activity": 0.25,
+          "severity": 0.2,
+          "dns": 0.15
+        }
+      },
+      "evidence": {
+        "top_signatures": [
+          {
+            "signature": "ET MALWARE Cobalt Strike Beacon Activity",
+            "count": 5
+          }
+        ],
+        "dns_queries_sample": [
+          "0000a.cdn-update.top",
+          "0001b.cdn-update.top",
+          "0002c.cdn-update.top",
+          "0003d.cdn-update.top",
+          "0004a.cdn-update.top"
+        ],
+        "first_seen": "2026-12-17T15:16:10.000000+0000",
+        "last_seen": "2026-12-17T15:32:56.000000+0000",
+        "virustotal": null
+      },
+      "correlation": {
+        "linked_assets": [
+          "8.8.8.8",
+          "91.219.236.18"
+        ],
+        "critical_assets": []
+      },
+      "response": {
+        "threat_id": "IP-10.0.0.12",
+        "entity": "10.0.0.12",
+        "action": "notify",
+        "action_title": "уведомление",
+        "blocked": false,
+        "channels": [
+          "console"
+        ],
+        "risk_level": "high"
+      }
+    },
+    {
+      "id": "IP-103.94.157.12",
+      "type": "ip_threat",
+      "entity": "103.94.157.12",
+      "assets": [
+        "10.0.0.9"
+      ],
+      "risk_score": 53.0,
+      "risk_level": "medium",
+      "risk_level_ru": "средний",
+      "sources": [
+        "suricata",
+        "virustotal"
+      ],
+      "flags": [
+        "virustotal_malicious",
+        "suricata_alerts"
+      ],
+      "description": "90 событий, 90 срабатываний Suricata, DNS-запросов: 0, VirusTotal malicious: 6",
+      "metrics": {
+        "events": 90,
+        "alerts": 90,
+        "dns_events": 0,
+        "unique_dns_queries": 0,
+        "vt_malicious": 6,
+        "vt_suspicious": 1,
+        "max_severity": 2,
+        "max_cvss": null,
+        "cve_count": null
+      },
+      "factors": {
+        "vt_factor": 65.0,
+        "activity_factor": 60.0,
+        "severity_factor": 60.0,
+        "dns_factor": 0.0,
+        "base_score": 53.0,
+        "bonuses": {},
+        "weights": {
+          "vt": 0.4,
+          "activity": 0.25,
+          "severity": 0.2,
+          "dns": 0.15
+        }
+      },
+      "evidence": {
+        "top_signatures": [
+          {
+            "signature": "ET SCAN Potential SSH Brute Force Attack",
+            "count": 90
+          }
+        ],
+        "dns_queries_sample": [],
+        "first_seen": "2026-12-17T15:13:10.000000+0000",
+        "last_seen": "2026-12-17T15:16:08.000000+0000",
+        "virustotal": {
+          "ip": "103.94.157.12",
+          "malicious": 6,
+          "suspicious": 1,
+          "harmless": 65,
+          "undetected": 18,
+          "reputation": -10,
+          "country": "CN",
+          "as_owner": "VPS Provider",
+          "origin": "cache"
+        }
+      },
+      "correlation": {
+        "linked_assets": [
+          "10.0.0.9"
+        ],
+        "critical_assets": []
+      },
+      "response": {
+        "threat_id": "IP-103.94.157.12",
+        "entity": "103.94.157.12",
+        "action": "warn",
+        "action_title": "предупреждение в консоль",
+        "blocked": false,
+        "channels": [
+          "console"
+        ],
+        "risk_level": "medium"
+      }
+    },
+    {
+      "id": "VULN-NGINX",
+      "type": "vulnerability",
+      "entity": "nginx (версия не определена)",
+      "assets": [
+        "10.0.0.20"
+      ],
+      "risk_score": 52.2,
+      "risk_level": "medium",
+      "risk_level_ru": "средний",
+      "sources": [
+        "suricata",
+        "vulners"
+      ],
+      "flags": [
+        "cve_above_threshold"
+      ],
+      "description": "3 CVE с CVSS >= 7.0, максимальный CVSS 7.7; активы: 10.0.0.20; событий с этим ПО: 12",
+      "metrics": {
+        "events": 12,
+        "alerts": null,
+        "dns_events": null,
+        "unique_dns_queries": null,
+        "vt_malicious": null,
+        "vt_suspicious": null,
+        "max_severity": null,
+        "max_cvss": 7.7,
+        "cve_count": 3
+      },
+      "factors": {
+        "cvss_factor": 77.0,
+        "breadth_factor": 0.0,
+        "exposure_factor": 24.0,
+        "base_score": 52.2,
+        "bonuses": {},
+        "weights": {
+          "cvss": 0.6,
+          "breadth": 0.15,
+          "exposure": 0.25
+        }
+      },
+      "evidence": {
+        "cves": [
+          {
+            "id": "CVE-2021-23017",
+            "title": "nginx resolver off-by-one heap write",
+            "cvss": 7.7,
+            "published": "2021-05-25",
+            "url": "https://vulners.com/cve/CVE-2021-23017"
+          },
+          {
+            "id": "CVE-2019-9511",
+            "title": "HTTP/2 Data Dribble DoS",
+            "cvss": 7.5,
+            "published": "2019-08-13",
+            "url": "https://vulners.com/cve/CVE-2019-9511"
+          },
+          {
+            "id": "CVE-2019-9513",
+            "title": "HTTP/2 Resource Loop DoS",
+            "cvss": 7.5,
+            "published": "2019-08-13",
+            "url": "https://vulners.com/cve/CVE-2019-9513"
+          }
+        ],
+        "signatures": [
+          "ET SCAN nginx Resolver Probe (CVE-2021-23017)"
+        ],
+        "versions": []
+      },
+      "correlation": {
+        "malicious_ips": [],
+        "linked_assets": [
+          "10.0.0.20"
+        ]
+      },
+      "response": {
+        "threat_id": "VULN-NGINX",
+        "entity": "nginx (версия не определена)",
+        "action": "warn",
+        "action_title": "предупреждение в консоль",
+        "blocked": false,
+        "channels": [
+          "console"
+        ],
+        "risk_level": "medium"
+      }
+    }
+  ],
+  "errors": []
+}

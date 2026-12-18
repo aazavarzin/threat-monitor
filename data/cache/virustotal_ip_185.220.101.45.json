@@ -1,0 +1,21 @@
+{
+  "data": {
+    "id": "185.220.101.45",
+    "type": "ip_address",
+    "attributes": {
+      "last_analysis_stats": {
+        "malicious": 14,
+        "suspicious": 3,
+        "harmless": 58,
+        "undetected": 15
+      },
+      "reputation": -50,
+      "country": "RU",
+      "as_owner": "Tor Exit Node",
+      "tags": [
+        "demo"
+      ],
+      "last_analysis_date": 1766000000
+    }
+  }
+}

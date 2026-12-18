@@ -1,0 +1,27 @@
+{
+  "mode": "demo",
+  "paths": {
+    "logs": "data/eve.json",
+    "cache": "data/cache",
+    "output": "output",
+    "log_file": "logs/monitor.log"
+  },
+  "analysis": {
+    "cvss_threshold": 7.0,
+    "dns_flood_threshold": 25,
+    "top_ip": 5,
+    "vt_malicious_threshold": 3,
+    "critical_cvss": 9.0,
+    "allowlist_ips": ["8.8.8.8", "1.1.1.1"],
+    "home_net": ["10.0.0.0/24", "192.168.0.0/16", "172.16.0.0/12"]
+  },
+  "api": {
+    "timeout": 10, "max_retries": 3, "backoff": 5,
+    "vt_min_interval": 15.0, "vt_max_ips": 10, "vulners_size": 20
+  },
+  "notify": {
+    "telegram_enabled": false, "email_enabled": false,
+    "max_notifications": 10, "smtp_use_tls": true
+  },
+  "report": { "format": "both", "charts": true }
+}

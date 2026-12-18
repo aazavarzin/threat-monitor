@@ -1,0 +1,21 @@
+{
+  "data": {
+    "id": "203.0.113.77",
+    "type": "ip_address",
+    "attributes": {
+      "last_analysis_stats": {
+        "malicious": 2,
+        "suspicious": 1,
+        "harmless": 70,
+        "undetected": 17
+      },
+      "reputation": 0,
+      "country": "US",
+      "as_owner": "Research Scanner",
+      "tags": [
+        "demo"
+      ],
+      "last_analysis_date": 1766000000
+    }
+  }
+}

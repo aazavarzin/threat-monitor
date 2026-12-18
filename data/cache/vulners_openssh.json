@@ -1,0 +1,50 @@
+{
+  "result": "OK",
+  "data": {
+    "search": [
+      {
+        "_id": "CVE-2024-6387",
+        "_source": {
+          "id": "CVE-2024-6387",
+          "title": "OpenSSH regreSSHion signal handler RCE",
+          "type": "cve",
+          "cvss": {
+            "score": 8.1,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2024-07-01T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2024-6387"
+        }
+      },
+      {
+        "_id": "CVE-2023-48795",
+        "_source": {
+          "id": "CVE-2023-48795",
+          "title": "OpenSSH Terrapin prefix truncation attack",
+          "type": "cve",
+          "cvss": {
+            "score": 5.9,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2023-12-18T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2023-48795"
+        }
+      },
+      {
+        "_id": "CVE-2023-51385",
+        "_source": {
+          "id": "CVE-2023-51385",
+          "title": "OpenSSH ProxyCommand command injection",
+          "type": "cve",
+          "cvss": {
+            "score": 6.5,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2023-12-18T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2023-51385"
+        }
+      }
+    ],
+    "total": 3
+  }
+}

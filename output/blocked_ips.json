@@ -1,0 +1,21 @@
+{
+  "simulated": true,
+  "generated_at": "2026-12-17T18:07:13+00:00",
+  "note": "Имитация блокировки. Реальные правила МСЭ не изменялись.",
+  "blocked": [
+    {
+      "ip": "185.220.101.45",
+      "risk_score": 95.0,
+      "reason": "160 событий, 160 срабатываний Suricata, DNS-запросов: 0, VirusTotal malicious: 14",
+      "timestamp": "2026-12-17T18:07:13+00:00",
+      "simulated": true
+    },
+    {
+      "ip": "91.219.236.18",
+      "risk_score": 90.0,
+      "reason": "120 событий, 5 срабатываний Suricata, DNS-запросов: 0, VirusTotal malicious: 17",
+      "timestamp": "2026-12-17T18:07:13+00:00",
+      "simulated": true
+    }
+  ]
+}

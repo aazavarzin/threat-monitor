@@ -1,0 +1,64 @@
+{
+  "result": "OK",
+  "data": {
+    "search": [
+      {
+        "_id": "CVE-2021-41773",
+        "_source": {
+          "id": "CVE-2021-41773",
+          "title": "Apache HTTP Server 2.4.49 Path Traversal",
+          "type": "cve",
+          "cvss": {
+            "score": 9.8,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2021-10-05T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2021-41773"
+        }
+      },
+      {
+        "_id": "CVE-2021-42013",
+        "_source": {
+          "id": "CVE-2021-42013",
+          "title": "Apache HTTP Server 2.4.50 Path Traversal / RCE",
+          "type": "cve",
+          "cvss": {
+            "score": 9.8,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2021-10-07T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2021-42013"
+        }
+      },
+      {
+        "_id": "CVE-2021-40438",
+        "_source": {
+          "id": "CVE-2021-40438",
+          "title": "Apache mod_proxy SSRF",
+          "type": "cve",
+          "cvss": {
+            "score": 9.0,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2021-09-16T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2021-40438"
+        }
+      },
+      {
+        "_id": "CVE-2021-33193",
+        "_source": {
+          "id": "CVE-2021-33193",
+          "title": "Apache HTTP/2 crafted method validation bypass",
+          "type": "cve",
+          "cvss": {
+            "score": 7.5,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2021-08-16T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2021-33193"
+        }
+      }
+    ],
+    "total": 4
+  }
+}

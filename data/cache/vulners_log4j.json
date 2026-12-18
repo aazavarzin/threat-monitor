@@ -1,0 +1,64 @@
+{
+  "result": "OK",
+  "data": {
+    "search": [
+      {
+        "_id": "CVE-2021-44228",
+        "_source": {
+          "id": "CVE-2021-44228",
+          "title": "Log4Shell: Apache Log4j2 JNDI RCE",
+          "type": "cve",
+          "cvss": {
+            "score": 10.0,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2021-12-10T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2021-44228"
+        }
+      },
+      {
+        "_id": "CVE-2021-45046",
+        "_source": {
+          "id": "CVE-2021-45046",
+          "title": "Apache Log4j2 Thread Context Lookup RCE",
+          "type": "cve",
+          "cvss": {
+            "score": 9.0,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2021-12-14T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2021-45046"
+        }
+      },
+      {
+        "_id": "CVE-2021-45105",
+        "_source": {
+          "id": "CVE-2021-45105",
+          "title": "Apache Log4j2 infinite recursion DoS",
+          "type": "cve",
+          "cvss": {
+            "score": 5.9,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2021-12-18T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2021-45105"
+        }
+      },
+      {
+        "_id": "CVE-2021-44832",
+        "_source": {
+          "id": "CVE-2021-44832",
+          "title": "Apache Log4j2 JDBC Appender RCE",
+          "type": "cve",
+          "cvss": {
+            "score": 6.6,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2021-12-28T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2021-44832"
+        }
+      }
+    ],
+    "total": 4
+  }
+}

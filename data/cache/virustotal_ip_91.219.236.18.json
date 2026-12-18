@@ -1,0 +1,21 @@
+{
+  "data": {
+    "id": "91.219.236.18",
+    "type": "ip_address",
+    "attributes": {
+      "last_analysis_stats": {
+        "malicious": 17,
+        "suspicious": 4,
+        "harmless": 52,
+        "undetected": 17
+      },
+      "reputation": -80,
+      "country": "RU",
+      "as_owner": "Bulletproof Hosting",
+      "tags": [
+        "demo"
+      ],
+      "last_analysis_date": 1766000000
+    }
+  }
+}

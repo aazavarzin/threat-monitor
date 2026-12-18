@@ -1,0 +1,21 @@
+{
+  "data": {
+    "id": "45.155.205.233",
+    "type": "ip_address",
+    "attributes": {
+      "last_analysis_stats": {
+        "malicious": 11,
+        "suspicious": 2,
+        "harmless": 62,
+        "undetected": 15
+      },
+      "reputation": -30,
+      "country": "NL",
+      "as_owner": "Scanner Hosting",
+      "tags": [
+        "demo"
+      ],
+      "last_analysis_date": 1766000000
+    }
+  }
+}

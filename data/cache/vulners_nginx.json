@@ -1,0 +1,50 @@
+{
+  "result": "OK",
+  "data": {
+    "search": [
+      {
+        "_id": "CVE-2021-23017",
+        "_source": {
+          "id": "CVE-2021-23017",
+          "title": "nginx resolver off-by-one heap write",
+          "type": "cve",
+          "cvss": {
+            "score": 7.7,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2021-05-25T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2021-23017"
+        }
+      },
+      {
+        "_id": "CVE-2019-9511",
+        "_source": {
+          "id": "CVE-2019-9511",
+          "title": "HTTP/2 Data Dribble DoS",
+          "type": "cve",
+          "cvss": {
+            "score": 7.5,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2019-08-13T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2019-9511"
+        }
+      },
+      {
+        "_id": "CVE-2019-9513",
+        "_source": {
+          "id": "CVE-2019-9513",
+          "title": "HTTP/2 Resource Loop DoS",
+          "type": "cve",
+          "cvss": {
+            "score": 7.5,
+            "vector": "AV:N/AC:L/PR:N/UI:N"
+          },
+          "published": "2019-08-13T00:00:00",
+          "href": "https://vulners.com/cve/CVE-2019-9513"
+        }
+      }
+    ],
+    "total": 3
+  }
+}

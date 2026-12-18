@@ -1,0 +1,21 @@
+{
+  "data": {
+    "id": "103.94.157.12",
+    "type": "ip_address",
+    "attributes": {
+      "last_analysis_stats": {
+        "malicious": 6,
+        "suspicious": 1,
+        "harmless": 65,
+        "undetected": 18
+      },
+      "reputation": -10,
+      "country": "CN",
+      "as_owner": "VPS Provider",
+      "tags": [
+        "demo"
+      ],
+      "last_analysis_date": 1766000000
+    }
+  }
+}

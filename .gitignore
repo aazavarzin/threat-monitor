@@ -1,0 +1,16 @@
+# секреты
+.env
+
+# окружение
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE
+.idea/
+
+# журналы работы (артефакты output/ и data/ коммитятся!)
+logs/
+*.log
